@@ -5,16 +5,13 @@ import express, {
 } from "express";
 import "dotenv/config";
 import { userRoutes } from "./modules/users/user.route";
+import { authRoutes } from "./modules/auth/auth.route";
+import { eventRoutes } from "./modules/event/event.route";
 
 export const app: Application = express();
 
 app.use(express.json());
-app.use(express.text());
 app.use(express.urlencoded({ extended: true }));
-
-// connection with the server
-
-const port = 5000;
 
 app.get("/", (req: Request, res: Response) => {
   res
@@ -23,5 +20,8 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 app.use("/api/v1/users", userRoutes);
+// app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/events", eventRoutes);
+// app.use("/api/v1/bookings", authRoutes);
 
 export default app;

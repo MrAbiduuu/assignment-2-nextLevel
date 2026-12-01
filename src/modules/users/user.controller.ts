@@ -1,6 +1,4 @@
 import type { Request, Response } from "express";
-import { pool } from "../../db";
-import { createEvent } from "../event/event.controller";
 import { userService } from "./user.service";
 
 const createUser = async (req: Request, res: Response) => {

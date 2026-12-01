@@ -1,18 +1,23 @@
 import { Router } from "express";
-import {
-  createEvent,
-  deleteEvent,
-  getAllEvents,
-  getSingleEvent,
-  updateEvent,
-} from "./event.controller.js";
+import { eventController } from "./event.controller";
+import { authenticate, requireOrganizer } from "./event.middleware";
 
 const router = Router();
 
-router.post("/", createEvent);
-router.get("/", getAllEvents);
-router.get("/:id", getSingleEvent);
-router.patch("/:id", updateEvent);
-router.delete("/:id", deleteEvent);
+router.post("/", authenticate, requireOrganizer, eventController.createEvent);
+router.get("/", eventController.getAllEvents);
+router.get("/:id", eventController.getSingleEvent);
+router.patch(
+  "/:id",
+  authenticate,
+  requireOrganizer,
+  eventController.updateEvent,
+);
+router.delete(
+  "/:id",
+  authenticate,
+  requireOrganizer,
+  eventController.deleteEvent,
+);
 
 export const eventRoutes = router;
