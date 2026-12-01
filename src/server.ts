@@ -1,11 +1,8 @@
-import { app } from "./app";
-import config from "./config";
-import { initDB } from "./db";
+import "dotenv/config";
+import app from "./app.js";
 
-const main = async () => {
-  await initDB();
-  app.listen(config.port, () => {
-    console.log(`Example app listening on port ${config.port}`);
-  });
-};
-main();
+const port = process.env.PORT ? Number(process.env.PORT) : 5000;
+
+app.listen(port, () => {
+  console.log(`Example app listening on port ${port}`);
+});
