@@ -23,7 +23,7 @@ const initDB = async () => {
         id SERIAL PRIMARY KEY,
         name VARCHAR(100) NOT NULL,
         email VARCHAR(255) UNIQUE NOT NULL,
-        password TEXT NOT NULL,
+        password VARCHAR(255) NOT NULL,
         role VARCHAR(20) NOT NULL DEFAULT 'attendee'
           CHECK (role IN ('attendee', 'organizer')),
         created_at TIMESTAMP DEFAULT NOW(),
@@ -48,21 +48,47 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 app.post("/api/v1/users", async (req: Request, res: Response) => {
-  const { name, email, password, role } = req.body;
-  const body = req.body;
-  const result = await pool.query(
-    "INSERT INTO users (name, email, password, role) VALUES ($1, $2, $3, $4) RETURNING *",
-    [name, email, password, role],
-  );
-  res.status(200).json({
-    success: true,
-    message: "User created successfully",
-    data: {
-      name,
-      email,
-      role,
-    },
-  });
+  try {
+    const { name, email, password, role } = req.body;
+    const result = await pool.query(
+      `INSERT INTO users (name, email, password, role) VALUES ($1, $2, $3, $4) RETURNING *`,
+      [name, email, password, role],
+    );
+    console.log(result);
+    res.status(200).json({
+      success: true,
+      message: "User created successfully",
+      data: result.rows[0],
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error instanceof Error ? error.message : String(error),
+      error: error,
+    });
+  }
+});
+app.get("/api/v1/users", async (req: Request, res: Response) => {
+  try {
+    const result = await pool.query(
+      `SELECT id, name, email, role, created_at, updated_at
+       FROM users
+       ORDER BY id ASC`,
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Users retrieved successfully",
+      total: result.rows.length,
+      data: result.rows,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error instanceof Error ? error.message : String(error),
+      error: error,
+    });
+  }
 });
 
 app.listen(port, () => {
