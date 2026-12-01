@@ -47,12 +47,21 @@ app.get("/", (req: Request, res: Response) => {
     .json({ success: true, message: "This is root route", author: "PH" });
 });
 
-app.post("/", async (req: Request, res: Response) => {
+app.post("/api/v1/users", async (req: Request, res: Response) => {
+  const { name, email, password, role } = req.body;
   const body = req.body;
+  const result = await pool.query(
+    "INSERT INTO users (name, email, password, role) VALUES ($1, $2, $3, $4) RETURNING *",
+    [name, email, password, role],
+  );
   res.status(200).json({
     success: true,
-    message: "This is test api",
-    data: body,
+    message: "User created successfully",
+    data: {
+      name,
+      email,
+      role,
+    },
   });
 });
 
