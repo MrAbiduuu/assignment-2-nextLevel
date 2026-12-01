@@ -1,6 +1,7 @@
 import express, { type Request, type Response } from "express";
 import { Pool } from "pg";
 import "dotenv/config";
+import config from "./config";
 
 const app = express();
 
@@ -10,7 +11,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // connection with the server
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString: config.connectionString,
   ssl: {
     rejectUnauthorized: false,
   },
@@ -190,6 +191,6 @@ app.delete("/api/v1/users/:id", async (req: Request, res: Response) => {
     });
   }
 });
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`);
+app.listen(config.port, () => {
+  console.log(`Example app listening on port ${config.port}`);
 });
