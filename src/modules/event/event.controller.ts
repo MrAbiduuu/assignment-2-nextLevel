@@ -42,7 +42,8 @@ const createEvent = async (req: Request, res: Response) => {
       message: "Event created successfully",
       data: result.rows[0],
     });
-  } catch {
+  } catch (error) {
+    console.error("EVENT ERROR:", error);
     return res.status(500).json({
       success: false,
       message: "Internal Server Error",
@@ -62,7 +63,8 @@ const getAllEvents = async (req: Request, res: Response) => {
       message: "Events retrieved successfully",
       data: result.rows,
     });
-  } catch {
+  } catch (error) {
+    console.error("EVENT ERROR:", error);
     return res.status(500).json({
       success: false,
       message: "Internal Server Error",
@@ -112,7 +114,8 @@ const getSingleEvent = async (req: Request, res: Response) => {
         updated_at: row.updated_at,
       },
     });
-  } catch {
+  } catch (error) {
+    console.error("EVENT ERROR:", error);
     return res.status(500).json({
       success: false,
       message: "Internal Server Error",
@@ -177,7 +180,8 @@ const updateEvent = async (req: Request, res: Response) => {
       message: "Event updated successfully",
       data: result.rows[0],
     });
-  } catch {
+  } catch (error) {
+    console.error("EVENT ERROR:", error);
     return res.status(500).json({
       success: false,
       message: "Internal Server Error",
@@ -228,7 +232,8 @@ const deleteEvent = async (req: Request, res: Response) => {
       message: "Event deleted successfully",
       data: null,
     });
-  } catch {
+  } catch (error) {
+    console.error("EVENT ERROR:", error);
     return res.status(500).json({
       success: false,
       message: "Internal Server Error",

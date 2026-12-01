@@ -9,7 +9,7 @@ const UPDATE_FIELDS = [
   "description",
   "category",
   "date",
-  "location",
+  "location",       
   "total_seats",
   "price",
 ] as const;
