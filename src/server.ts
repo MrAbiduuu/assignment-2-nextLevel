@@ -124,7 +124,7 @@ app.get("/api/v1/users/:id", async (req: Request, res: Response) => {
   }
 });
 // update user
-app.patch("/api/v1/users/:id", async (req: Request, res: Response) => {
+app.put("/api/v1/users/:id", async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
     const { name, email, password } = req.body;
@@ -157,6 +157,36 @@ app.patch("/api/v1/users/:id", async (req: Request, res: Response) => {
       success: false,
       message: error instanceof Error ? error.message : String(error),
       error: error,
+    });
+  }
+});
+
+// delete user
+app.delete("/api/v1/users/:id", async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+
+    const result = await pool.query(
+      "DELETE FROM users WHERE id = $1 RETURNING id, name, email, role",
+      [id],
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "User deleted successfully",
+      data: result.rows[0],
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Failed to delete user",
     });
   }
 });
