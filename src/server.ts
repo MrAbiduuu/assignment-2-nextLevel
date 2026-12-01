@@ -1,5 +1,5 @@
 import "dotenv/config";
-import app from "./app.js";
+import app from "./app";
 
 const port = process.env.PORT ? Number(process.env.PORT) : 5000;
 
