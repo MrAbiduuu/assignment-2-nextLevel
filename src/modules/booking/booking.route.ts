@@ -1,14 +1,11 @@
 import { Router } from "express";
-import {
-  bookEventTickets,
-  cancelBooking,
-  getUserBookings,
-} from "./booking.controller.js";
+import { bookingController } from "./booking.controller";
+import { authenticate } from "../auth/auth.middleware";
 
 const router = Router();
 
-router.post("/", bookEventTickets);
-router.get("/", getUserBookings);
-router.patch("/:id/cancel", cancelBooking);
+router.post("/", authenticate, bookingController.bookEventTickets);
+router.get("/", authenticate, bookingController.getUserBookings);
+router.patch("/:id/cancel", authenticate, bookingController.cancelBooking);
 
 export const bookingRoutes = router;

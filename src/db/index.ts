@@ -43,6 +43,20 @@ export const initDB = async () => {
                 AND available_seats <= total_seats
             )
         );`);
+
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS bookings (
+            id SERIAL PRIMARY KEY,
+            event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+            attendee_id INTEGER NOT NULL REFERENCES users(id),
+            tickets_booked INTEGER NOT NULL CHECK (tickets_booked > 0),
+            total_price NUMERIC(10, 2) NOT NULL,
+            status VARCHAR(20) NOT NULL DEFAULT 'confirmed'
+              CHECK (status IN ('confirmed', 'cancelled')),
+            created_at TIMESTAMP DEFAULT NOW(),
+            updated_at TIMESTAMP DEFAULT NOW()
+        );`);
+
     console.log("Database connected successfully");
   } catch (error) {
     console.log(error);

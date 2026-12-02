@@ -7,6 +7,7 @@ import "dotenv/config";
 import { userRoutes } from "./modules/users/user.route";
 import { authRoutes } from "./modules/auth/auth.route";
 import { eventRoutes } from "./modules/event/event.route";
+import { bookingRoutes } from "./modules/booking/booking.route";
 
 export const app: Application = express();
 
@@ -22,6 +23,6 @@ app.get("/", (req: Request, res: Response) => {
 app.use("/api/v1/users", userRoutes);
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/events", eventRoutes);
-// app.use("/api/v1/bookings", authRoutes);
+app.use("/api/v1/bookings", bookingRoutes);
 
 export default app;
