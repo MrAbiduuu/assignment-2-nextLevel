@@ -10,15 +10,15 @@ Built with **Node.js**, **TypeScript**, **Express 5**, and **PostgreSQL** using 
 
 | Service | URL |
 | :--- | :--- |
-| **API Base URL** | [https://eventhive-api.vercel.app](https://eventhive-api.vercel.app) |
-| **Root Health Check** | [https://eventhive-api.vercel.app/](https://eventhive-api.vercel.app/) |
+| **API Base URL** | [https://eventhive-api-phi.vercel.app/](https://eventhive-api-phi.vercel.app/) |
+| **Root Health Check** | [https://eventhive-api-phi.vercel.app/](https://eventhive-api-phi.vercel.app/) |
 | **GitHub Repository** | [https://github.com/MrAbiduuu/eventhive-api](https://github.com/MrAbiduuu/eventhive-api) |
 
 ---
 
 ## 🎤 Interview Video
 
-> **Watch here:** [EventHive API – Technical Interview](https://drive.google.com/file/d/YOUR_VIDEO_ID/view)
+> **Watch here:** [EventHive API – Technical Interview](https://drive.google.com/drive/folders/1s2sxCJul0pwFf71Ap58fF4OkTreZ13Rc)
 
 <!-- Replace the link above with your Google Drive or YouTube (Unlisted) video URL. -->
 
