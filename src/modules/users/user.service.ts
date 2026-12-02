@@ -1,18 +1,26 @@
 import { pool } from "../../db";
-import type { Iuser } from "./user.interface";
+import { hashPassword } from "../auth/auth.service";
+import type { IPublicUser, IUpdateUserPayload, IUser } from "./user.interface";
 
-const createUserIntoDB = async (payload: Iuser) => {
+const PUBLIC_USER_COLUMNS = "id, name, email, role, created_at, updated_at";
+
+const createUserIntoDB = async (payload: IUser): Promise<IPublicUser> => {
   const { name, email, password, role } = payload;
+  const hashedPassword = await hashPassword(password);
+
   const result = await pool.query(
-    `INSERT INTO users (name, email, password, role) VALUES ($1, $2, $3, $4) RETURNING *`,
-    [name, email, password, role],
+    `INSERT INTO users (name, email, password, role)
+     VALUES ($1, $2, $3, $4)
+     RETURNING ${PUBLIC_USER_COLUMNS}`,
+    [name.trim(), email.trim().toLowerCase(), hashedPassword, role],
   );
-  return result;
+
+  return result.rows[0] as IPublicUser;
 };
 
 const getAllUsersFromDB = async () => {
   const result = await pool.query(
-    `SELECT id, name, email, role, created_at, updated_at
+    `SELECT ${PUBLIC_USER_COLUMNS}
        FROM users
        ORDER BY id ASC`,
   );
@@ -21,7 +29,7 @@ const getAllUsersFromDB = async () => {
 
 const getSingleUserFromDB = async (id: number) => {
   const result = await pool.query(
-    `SELECT id, name, email, role, created_at, updated_at
+    `SELECT ${PUBLIC_USER_COLUMNS}
        FROM users
        WHERE id = $1`,
     [id],
@@ -29,18 +37,38 @@ const getSingleUserFromDB = async (id: number) => {
   return result;
 };
 
-const updateUserInDB = async (payload: Partial<Iuser>, id: number) => {
-  const { name, email, password } = payload;
+const updateUserInDB = async (payload: IUpdateUserPayload, id: number) => {
+  const hashedPassword =
+    payload.password !== undefined
+      ? await hashPassword(payload.password)
+      : undefined;
+
+  const changes: Array<[string, unknown]> = [
+    ["name", payload.name],
+    ["email", payload.email],
+    ["password", hashedPassword],
+    ["role", payload.role],
+  ];
+
+  const assignments: string[] = [];
+  const values: unknown[] = [];
+
+  for (const [column, value] of changes) {
+    if (value === undefined) continue;
+    values.push(value);
+    assignments.push(`${column} = $${values.length}`);
+  }
+
+  values.push(id);
+
   const result = await pool.query(
     `UPDATE users
-       SET name = COALESCE($1, name),
-           email = COALESCE($2, email),
-           password = COALESCE($3, password),
-           updated_at = NOW()
-       WHERE id = $4
-       RETURNING id, name, email, role, created_at, updated_at`,
-    [name, email, password, id],
+        SET ${assignments.join(", ")}, updated_at = NOW()
+      WHERE id = $${values.length}
+      RETURNING ${PUBLIC_USER_COLUMNS}`,
+    values,
   );
+
   return result;
 };
 
